@@ -1,5 +1,9 @@
 Welcome to the CRP wiki!
 
+A diversidade de CRPs é um tipo de contagem relativa ao próprio conjunto dos CRPs válidos, fornecido pelos Correios (indiretamente pela base conhecida como DNE). 
+
+Nota. O que na prática interessa é a distribuição real dos CRPs entre os endereços do Brasil, o que veremos posteriormente, e é mais difícil de se estimar.
+
 ## Perfil volumétrico do CRP2 na diversidade de CRPs 
 Total de CRPs por prefixo.
 ```sql
