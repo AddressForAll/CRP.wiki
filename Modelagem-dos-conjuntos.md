@@ -9,3 +9,21 @@ Essa quantidade pode aumentar ou diminuir um pouco ao longo dos meses, pois o Co
 
 *E* é o conjunto de **todos os “endereços de acesso” do Brasil em junho de 2026**.  Endereço de acesso é o endereço sem complemento, sem especificar o domicílio, por exemplo em condomínios.
 
+## Evolução de *C* e *E* neste projeto
+
+Neste repositório Git está sendo registrado apenas o conjunto *C* de todos os CRPs. E tanto quanto for possível, vamos tentar manter esse repositório atualizado, pelo menos quanto ao conjunto *C*. 
+
+Quanto ao conjunto *E*, está sendo considerada apenas uma amostragem dos elementos de *E*, para apenas destacar que foi observada a existência de um endereço utilizando um elemento específico de *C*. 
+
+## Relacionamento entre *C* e *E*
+Como percebemos da própria expressão dos elementos do conjunto *E*, a cada elemento de *E* podemos extrair um CRP, portanto podemos sempre relacionar um elemento de *E* com um elemento de *C*.
+
+<img width="840" alt="Relacionamentos entre elementos dos conjuntos C e E" src="https://github.com/user-attachments/assets/39fbb04a-13ad-4d97-9cb0-d713a30a1733" />
+
+Endereços bem formados possuem obrigatoriamente um CRP, e não podem ter mais do que um CRP. E pode acontecer de um elemento de *C* não aparecer em nenhum dos elementos de *E*. Na [visão entidade-relacionamento](https://en.wikipedia.org/wiki/Entity%E2%80%93relationship_model) dizemos que as entidades *C* e *E* a relação entre os conjuntos pode ter diferentes *cardinalidades*, e nesse caso podemos descrever da seguinte forma:
+
+* *C* pode ter zero ou muitos correspondentes em *E*. Simbolizando "0..N".
+* *E* tem sempre 1 e somente 1 correspondente em *C*. Simbolizando "1..1" ou "1".
+
+Para simbolizar tudo isso em um diagrama entidade-relacionamento (ou UML de classes), usamos apenas os nomes dos conjuntos e as respectivas cardinalidades:
+<img width="620" alt="entidade-relacionamento entre C e E" src="https://github.com/user-attachments/assets/b02a2b88-15cb-4111-897a-a6c610530400" />
