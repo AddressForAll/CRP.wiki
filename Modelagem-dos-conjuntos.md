@@ -22,7 +22,7 @@ Como percebemos da própria expressão dos elementos do conjunto *E*, a cada ele
 
 Endereços bem formados possuem obrigatoriamente um CRP, e não podem ter mais do que um CRP. E pode acontecer de um elemento de *C* não aparecer em nenhum dos elementos de *E*. Na [visão entidade-relacionamento](https://en.wikipedia.org/wiki/Entity%E2%80%93relationship_model) dizemos que as entidades *C* e *E* a relação entre os conjuntos pode ter diferentes *cardinalidades*, e nesse caso podemos descrever da seguinte forma:
 
-* *C* pode ter zero ou muitos correspondentes em *E*. Simbolizando "0..N".
+* *C* pode ter zero, um ou muitos correspondentes em *E*. Simbolizando "0..N".
 * *E* tem sempre 1 e somente 1 correspondente em *C*. Simbolizando "1..1" ou "1".
 
 Para simbolizar tudo isso em um diagrama entidade-relacionamento (ou UML de classes), usamos apenas os nomes dos conjuntos e as respectivas cardinalidades:
