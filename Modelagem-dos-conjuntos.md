@@ -27,3 +27,9 @@ Endereços bem formados possuem obrigatoriamente um CRP, e não podem ter mais d
 
 Para simbolizar tudo isso em um diagrama entidade-relacionamento (ou UML de classes), usamos apenas os nomes dos conjuntos e as respectivas cardinalidades:
 <img width="620" alt="entidade-relacionamento entre C e E" src="https://github.com/user-attachments/assets/b02a2b88-15cb-4111-897a-a6c610530400" />
+
+Como o CRP está dentro de cada elemento de E, podemos acrescentar uma seta indicando "navegabilidade". 
+<img width="620" alt="entidade-relacionamento entre C e E e navegabilidade" src="https://github.com/user-attachments/assets/13374889-0543-44cd-bd93-cf61931e57d5" />
+
+*E* aponta *C* pois existe navegabilidade nesta direção: o endereço *E* conhece e consegue acessar as informações de *C*. Não tem seta contrária pois *C* não conhece os seus endereços em *E*.
+
