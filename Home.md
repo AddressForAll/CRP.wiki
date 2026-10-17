@@ -1,5 +1,64 @@
 Welcome to the CRP wiki!
 
+## Perfil volumétrico do CRP2 na diversidade de CRPs 
+Total de CRPs por prefixo.
+```sql
+WITH t AS (
+  SELECT COUNT(*) n_tot FROM cep_tipologia
+) 
+SELECT crp2,
+       CASE WHEN n<10 THEN '0%' ELSE round(100.0*n/n_tot,3)::text||'%' END AS n_perc,
+       n  
+FROM (
+  select substring(crp.from_cep(cep),1,2) as crp2,  count(*) n
+  from cep_tipologia group by 1, order by 1
+) profile, t;
+```
+Abaixo os "top 7" com mais de 5%.
+
+crp2 | n_perc |   n    
+------|--------|--------
+SP   | 22.0%  | 353742
+ MG   | 9.7%   | 154916
+ ZM   | 7.8%   | 125487
+ RJ   | 7.4%   | 118557
+ PR   | 6.1%   |  98688
+ GO   | 6.1%   |  98396
+ BA   | 5.5%   |  87792
+
+Abaixo todos, ordenados por crp2:
+
+crp2 | n_perc |   n    
+------|--------|--------
+AC   | 0.3%   |   4609
+ AL   | 0.9%   |  13823
+ AM   | 1.3%   |  20273
+ AP   | 0.2%   |   3212
+ BA   | 5.5%   |  87792
+ CE   | 2.7%   |  42561
+ DF   | 2.3%   |  37060
+ ES   | 2.2%   |  36084
+ GO   | 6.1%   |  98396
+ MA   | 1.3%   |  20897
+ MG   | 9.7%   | 154916
+ MS   | 1.7%   |  26725
+ MT   | 1.7%   |  27531
+ PA   | 2.4%   |  38305
+ PB   | 1.2%   |  18499
+ PE   | 4.5%   |  72661
+ PI   | 0.9%   |  14202
+ PR   | 6.1%   |  98688
+ RJ   | 7.4%   | 118557
+ RN   | 1.1%   |  17302
+ RO   | 0.8%   |  12377
+ RR   | 0.2%   |   3083
+ RS   | 4.5%   |  71978
+ SC   | 3.8%   |  60556
+ SE   | 0.7%   |  11714
+ SP   | 22.0%  | 353742
+ TO   | 0.9%   |  14106
+ ZM   | 7.8%   | 125487
+
 ## Perfil de CRP2 por tipo de CEP 
 A consulta abaixo permite avaliar a distribuição dos tipos de CEP da base dos correios de 2026. 
 
@@ -15,6 +74,33 @@ FROM (
   from cep_tipologia group by 1,2 order by 1,2
 ) profile, t;
 ```
+
+Aqui um resumo dos "top 20 percentuais", todos os superiores a 1%:
+
+crp2 |            tipo_cep             | n_perc  |   n    
+------|---------------------------------|---------|--------
+SP   | LOGRADOURO-SIMPLES              | 17.896% | 287256
+ MG   | LOGRADOURO-SIMPLES              | 7.856%  | 126103
+ ZM   | LOGRADOURO-SIMPLES              | 6.982%  | 112070
+ RJ   | LOGRADOURO-SIMPLES              | 6.746%  | 108284
+ GO   | LOGRADOURO-SIMPLES              | 5.200%  |  83471
+ PR   | LOGRADOURO-SIMPLES              | 5.027%  |  80697
+ BA   | LOGRADOURO-SIMPLES              | 4.668%  |  74926
+ PE   | LOGRADOURO-SIMPLES              | 4.218%  |  67702
+ RS   | LOGRADOURO-SIMPLES              | 3.496%  |  56112
+ SC   | LOGRADOURO-SIMPLES              | 3.024%  |  48546
+ DF   | LOGRADOURO-SIMPLES              | 2.221%  |  35652
+ PA   | LOGRADOURO-SIMPLES              | 2.212%  |  35504
+ CE   | LOGRADOURO-SIMPLES              | 2.057%  |  33019
+ SP   | LOGRADOURO-ABRANGENCIA_NUMERICA | 2.011%  |  32285
+ ES   | LOGRADOURO-SIMPLES              | 1.988%  |  31918
+ SP   | LOGRADOURO-SECCIONADO_EXPLICITO | 1.829%  |  29355
+ MT   | LOGRADOURO-SIMPLES              | 1.289%  |  20693
+ MS   | LOGRADOURO-SIMPLES              | 1.229%  |  19724
+ AM   | LOGRADOURO-SIMPLES              | 1.178%  |  18915
+ MA   | LOGRADOURO-SIMPLES              | 1.118%  |  17938
+
+Abaixo a listagem completa, ordenada por CRP2 e tipo:
 
 crp2 |            tipo_cep             | n_perc  |   n    
 ------|---------------------------------|---------|--------
