@@ -16,6 +16,6 @@ CRP|idx_confirm|idx_ref
 AC00-631  | 1  | DNE06a, CNEFE1
 AC80-000  | 5 | DNE06a, CNEFE1
 
-## Exemplo 2 - Amostragem SQL
+## Exemplo 2 - Usando SQL
 
 ... mostrar query ... 
