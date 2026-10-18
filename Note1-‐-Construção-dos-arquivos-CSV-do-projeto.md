@@ -56,3 +56,30 @@ AC80-000   | 22032 |         156
 &nbsp; Nota. Faltou contabilizar "AC00-631"... O mais próximo, e consistente com a versão vigente do DNE, é<br/> &nbsp; *"R. Alvorada, 152 • Bosque, Rio Branco • CRP AC00-664"*.
 
 Na tabela percebemos que `id_confirm` suaviza a diferença entre os extremos de população. Outro  fator, até mais importante, que acarreta grandes diferença, é o uso, em algumas cidades, do final "000" como "CEP único". 
+
+A contagem efetiva de diversas fontes pode ser realizada pela materialização das fontes. Exemplo:
+```sql
+CREATE TABLE crp.count_font AS
+ SELECT crp, CASE WHEN n_tot<11 THEN n_tot ELSE round(8+sqrt(n_tot))::int END AS idx_confirm, fontes
+ FROM (
+  SELECT crp, SUM(n) as n_tot, ARRAY_AGG(fonte) AS fontes
+  FROM (
+   SELECT 'CNF01' as fonte, crp.from_cep(cep) AS crp, COUNT(*) n 
+   FROM cnefe2022.enderecos_completos_distintos
+   GROUP BY 1,2 ORDER BY 2
+
+   UNION ALL 
+   SELECT 'OSM05' as fonte, crp.from_cep(cep) AS crp, COUNT(*) n 
+   FROM osm.enderecos_br
+   GROUP BY 1,2 ORDER BY 2
+
+   UNION ALL 
+   ...
+  ) all
+  GROUP BY 1
+ ) t2
+ ORDER BY 1
+;
+```
+
+
