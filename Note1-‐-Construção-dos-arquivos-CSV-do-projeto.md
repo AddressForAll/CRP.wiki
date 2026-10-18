@@ -62,7 +62,7 @@ A contagem efetiva de diversas fontes pode ser realizada pela materialização d
 CREATE TABLE crp.count_font AS
  SELECT crp, CASE WHEN n_tot<11 THEN n_tot ELSE round(8+sqrt(n_tot))::int END AS idx_confirm, fontes
  FROM (
-  SELECT crp, SUM(n) as n_tot, ARRAY_AGG(fonte) AS fontes
+  SELECT crp, SUM(n) as n_tot, ARRAY_AGG(DISTINCT fonte) AS fontes
   FROM (
    SELECT 'CNF01' as fonte, crp.from_cep(cep) AS crp, COUNT(*) n 
    FROM cnefe2022.enderecos_completos_distintos
